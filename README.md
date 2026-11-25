@@ -2,7 +2,7 @@
 
 **Semantic Code-Graph Worktree Scheduler, Min-Cut Multi-Agent Task Partitioner & 3-Way AST Semantic Merge Verifier**
 
-WeaveGraph solves the #1 bottleneck identified across the Global GitHub AI-500 & Complexity-100 Atlas (`AI Coding Agents & Dev Harnesses`, 121 repos): parallel coding agents (`Claude Code`, `Codex`, `OpenCode`, `Orca`) running in `git worktree` lanes frequently edit coupled files and pass text-based `git merge` cleanly while silently breaking function signatures, keyword parameters, imports, or schema fields.
+WeaveGraph addresses a core failure mode in parallel multi-agent software engineering: coding agents (`Claude Code`, `Codex`, `OpenCode`, `Orca`) running in `git worktree` lanes frequently edit coupled files and pass text-based `git merge` cleanly while silently breaking function signatures, keyword parameters, imports, or schema fields.
 
 ## Key Capabilities
 
