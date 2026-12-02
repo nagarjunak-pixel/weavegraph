@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "weavegraph"
-version = "1.0.0"
+version = "1.1.0"
 description = "Semantic Code-Graph Worktree Scheduler, Min-Cut Multi-Agent Task Partitioner & 3-Way AST Semantic Merge Verifier with C++20 Graph Kernels and MCP Server"
 readme = "README.md"
 license = { text = "MIT" }

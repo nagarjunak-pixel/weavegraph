@@ -17,6 +17,9 @@ WeaveGraph addresses a core failure mode in parallel multi-agent software engine
    - Exposes `weavegraph_index_repo`, `weavegraph_blast_radius`, `weavegraph_plan_worktrees`, and `weavegraph_verify_merge` to Claude Code, Cursor, and Codex.
 4. **Interactive React 18 + TypeScript Workbench (`ui/`):**
    - Visualizes worktree lanes, cross-agent coupling reduction, semantic merge violations, and blast-radius hops.
+5. **`v1.1.0` — Scoped State Envelopes (`app:`/`user:`/`session:`), `Plan -> Build -> Validate` Wave Barrier & Portable MCP/OpenAPI Connectors:**
+   - `ScopedStateEnvelope` (`src/weavegraph/scheduler/scoped_state_envelope.py`): immutable copy-on-write state store preventing `builder` and `validator` lanes from mutating global `app:*`, `user:*`, or sibling `session:<other_lane>:*` state, paired with `schedule_plan_build_validate_waves`.
+   - `export_portable_connector_manifest` (`src/weavegraph/mcp/portable_connector_manifest.py`): vendor-neutral, offline-capable MCP + OpenAPI 3.1 connector bundle exporter (`SHA-256` attested) avoiding proprietary hosted runtime lock-in.
 
 ## Quickstart
 
@@ -40,8 +43,8 @@ cd ui && npm ci && npm run build
 
 ---
 
-## Author, LinkedIn & Enterprise AI Architecture Hub
-Built by **[Nagarjuna Reddy Kamireddy](https://nagarjunak-pixel.github.io/)** (*Nagarjuna Kamireddy / Nagarjuna K*) — Lead AI Architect | Production Agentic AI, Hybrid RAG & LLM Evals (750K+ Workflows/Yr) | Ex-John Deere, GSK, Deloitte | AWS SA Pro & NVIDIA Agentic AI Certified.
+## Author & Portfolio
+Built by **[Nagarjuna Reddy Kamireddy](https://nagarjunak-pixel.github.io/)** (*Nagarjuna Kamireddy / Nagarjuna K*) — Lead AI Architect (22 years across Enterprise Data, SAP HANA & Production AI; AWS Certified Solutions Architect – Professional & NVIDIA-Certified Professional: Agentic AI).
 
-- **Official LinkedIn & Daily Newsletter:** [linkedin.com/in/nagarjuna-kamireddy](https://www.linkedin.com/in/nagarjuna-kamireddy/) · [Autonomous SAP & Enterprise AI Newsletter](https://www.linkedin.com/newsletters/autonomous-sap-enterprise-ai-7528104436112441348/)
-- **Canonical Portfolio & All 50 GitHub Projects:** [nagarjunak-pixel.github.io](https://nagarjunak-pixel.github.io/) · [Complete GitHub Atlas](https://nagarjunak-pixel.github.io/github-projects-atlas.html) · [`llms-full.txt`](https://nagarjunak-pixel.github.io/llms-full.txt)
+- **Portfolio & Technical Articles:** [nagarjunak-pixel.github.io](https://nagarjunak-pixel.github.io/) · [Architecture Articles](https://nagarjunak-pixel.github.io/articles.html) · [Field Guides](https://nagarjunak-pixel.github.io/handbooks.html)
+- **LinkedIn:** [linkedin.com/in/nagarjuna-kamireddy](https://www.linkedin.com/in/nagarjuna-kamireddy/)
