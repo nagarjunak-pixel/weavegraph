@@ -20,6 +20,8 @@ WeaveGraph addresses a core failure mode in parallel multi-agent software engine
 5. **`v1.1.0` — Scoped State Envelopes (`app:`/`user:`/`session:`), `Plan -> Build -> Validate` Wave Barrier & Portable MCP/OpenAPI Connectors:**
    - `ScopedStateEnvelope` (`src/weavegraph/scheduler/scoped_state_envelope.py`): immutable copy-on-write state store preventing `builder` and `validator` lanes from mutating global `app:*`, `user:*`, or sibling `session:<other_lane>:*` state, paired with `schedule_plan_build_validate_waves`.
    - `export_portable_connector_manifest` (`src/weavegraph/mcp/portable_connector_manifest.py`): vendor-neutral, offline-capable MCP + OpenAPI 3.1 connector bundle exporter (`SHA-256` attested) avoiding proprietary hosted runtime lock-in.
+6. **`v1.2.0` — Out-of-Session Trajectory Drift Scorer & Exception-Only Frontier Escalation (`src/weavegraph/scheduler/drift_advisor.py`, `POST /api/v1/drift-advisor`):**
+   - `DriftMonitorAdvisorGate` (`arXiv:2612.06122`): scores coding-agent steps from `0` to `100` outside the worker session, escalating to a heavyweight frontier advisor only when drift crosses threshold while enforcing zero unrequested file edits (`unrequested_file_delta == 0`).
 
 ## Quickstart
 

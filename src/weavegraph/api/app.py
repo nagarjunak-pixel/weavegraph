@@ -15,6 +15,10 @@ from weavegraph.kernels import backend_name
 from weavegraph.mcp.portable_connector_manifest import export_portable_connector_manifest
 from weavegraph.merge import verify_three_way_merge
 from weavegraph.scheduler import plan_worktrees
+from weavegraph.scheduler.drift_advisor import (
+    DriftMonitorAdvisorGate,
+    TrajectoryStepTrace,
+)
 from weavegraph.scheduler.scoped_state_envelope import (
     AgentRole,
     ScopedStateEnvelope,
@@ -71,6 +75,21 @@ class StateEnvelopeApplyRequest(BaseModel):
 class ConnectorExportRequest(BaseModel):
     service_name: str = "weavegraph"
     extra_tools: list[dict[str, Any]] = Field(default_factory=list)
+
+
+class StepTracePayload(BaseModel):
+    step_index: int = Field(ge=0)
+    step_summary: str = Field(min_length=1)
+    touched_paths: list[str] = Field(default_factory=list)
+    repeated_error_count: int = Field(default=0, ge=0)
+    checks_passed: bool = True
+
+
+class DriftAdvisorRequest(BaseModel):
+    goal_text: str = Field(min_length=1)
+    allowed_paths: list[str] = Field(min_length=1)
+    escalation_threshold: float = Field(default=45.0, ge=5.0, le=95.0)
+    steps: list[StepTracePayload] = Field(min_length=1)
 
 
 def create_app() -> FastAPI:
@@ -171,6 +190,48 @@ def create_app() -> FastAPI:
             "tool_names": list(bundle.tool_names),
             "manifest_sha256": bundle.manifest_sha256,
             "openapi_path_count": len(bundle.openapi_paths),
+        }
+
+    @application.post("/api/v1/drift-advisor")
+    def drift_advisor_endpoint(req: DriftAdvisorRequest) -> dict[str, Any]:
+        try:
+            gate = DriftMonitorAdvisorGate(
+                goal_text=req.goal_text,
+                allowed_paths=req.allowed_paths,
+                escalation_threshold=req.escalation_threshold,
+            )
+            summary = gate.evaluate_session(
+                [
+                    TrajectoryStepTrace(
+                        step_index=s.step_index,
+                        step_summary=s.step_summary,
+                        touched_paths=tuple(s.touched_paths),
+                        repeated_error_count=s.repeated_error_count,
+                        checks_passed=s.checks_passed,
+                    )
+                    for s in req.steps
+                ]
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+        return {
+            "total_steps": summary.total_steps,
+            "advisor_escalations": summary.advisor_escalations,
+            "advisor_escalation_rate": summary.advisor_escalation_rate,
+            "total_unrequested_files": summary.total_unrequested_files,
+            "task_check_pass_rate": summary.task_check_pass_rate,
+            "verdicts": [
+                {
+                    "step_index": v.step_index,
+                    "drift_score": v.drift_score,
+                    "unrequested_files": list(v.unrequested_files),
+                    "unrequested_file_delta": v.unrequested_file_delta,
+                    "escalate_to_frontier_advisor": v.escalate_to_frontier_advisor,
+                    "decision": v.decision,
+                }
+                for v in summary.verdicts
+            ],
         }
 
     return application
